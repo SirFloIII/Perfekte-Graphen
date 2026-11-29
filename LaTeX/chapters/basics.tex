@@ -232,7 +232,7 @@ In den Anfängen der Theorie der perfekten Graphen wurden viele Resultate doppel
     Insbesondere ist $G$ perfekt genau dann wenn $\overline G$ perfekt ist.
 \end{satz}
 
-Die Eigenschaft (\ref{eq:P1}) ist offensichtlich, dass $G$ perfekt ist und wird auch $\chi$-perfekt genannt. Die Eigenschaft (\ref{eq:P2}) wird auch $\alpha$-perfekt genannt, nach der Stabilitätszahl $\alpha(G) = \omega(\overline G)$. Die dritte Eigenschaft \eqref{eq:P3} ist zentral für den Beweis, den wir auf das nächste Unterkapitel aufschieben.
+Die Eigenschaft \eqref{eq:P1} ist offensichtlich, dass $G$ perfekt ist und wird auch $\chi$-perfekt genannt. Die Eigenschaft \eqref{eq:P2} wird auch $\alpha$-perfekt genannt, nach der Stabilitätszahl $\alpha(G) = \omega(\overline G)$. Die dritte Eigenschaft \eqref{eq:P3} ist zentral für den Beweis, den wir auf das nächste Unterkapitel aufschieben.
 
 \begin{figure}[ht]
     \centering
@@ -316,14 +316,14 @@ Wir sagen $H$ entsteht durch Knotenmultiplikation aus $G$. Man beachte, das ein 
 \begin{satz}\label{thm:lemma3.1}
     Sei $G = (V, E)$ ein Graph und $H = G \circ \mathbf h$ entstanden aus Knotenmultiplikation von $G$. Dann gilt:
     \begin{enumerate}[label=(\roman*)]
-        \item $G$ erfüllt (\ref{eq:P1}) $\Rightarrow$ $H$ erfüllt (\ref{eq:P1})\label{eq:3.1.1}
-        \item $G$ erfüllt (\ref{eq:P2}) $\Rightarrow$ $H$ erfüllt (\ref{eq:P2})\label{eq:3.1.2}
+        \item $G$ erfüllt \eqref{eq:P1} $\Rightarrow$ $H$ erfüllt \eqref{eq:P1}\label{eq:3.1.1}
+        \item $G$ erfüllt \eqref{eq:P2} $\Rightarrow$ $H$ erfüllt \eqref{eq:P2}\label{eq:3.1.2}
     \end{enumerate}
 \end{satz}
 \begin{proof}
     mit Induktion nach Knotenanzahl: Für einen Graphen bestehend aus einem einzelnen Knoten ist \ref{eq:3.1.1} und \ref{eq:3.1.2} trivial.
 
-    Sei $G$ ein Graph, der (\ref{eq:P1}) (bzw. (\ref{eq:P2})) erfüllt. Angenommen $\mathbf h(u) = 0$ für einen Knoten $u$. Dann kann $H$ auch als Knotenmultiplikation von $G - u$ gewonnen werden. Als Teilgraph von $G$ erfüllt $G - u$ (\ref{eq:P1}) (bzw. (\ref{eq:P2})) und damit nach Induktionsvoraussetzung erfüllt auch $H$ (\ref{eq:P1}) (bzw. (\ref{eq:P2})).
+    Sei $G$ ein Graph, der \eqref{eq:P1} (bzw. \eqref{eq:P2}) erfüllt. Angenommen $\mathbf h(u) = 0$ für einen Knoten $u$. Dann kann $H$ auch als Knotenmultiplikation von $G - u$ gewonnen werden. Als Teilgraph von $G$ erfüllt $G - u$ \eqref{eq:P1} (bzw. \eqref{eq:P2}) und damit nach Induktionsvoraussetzung erfüllt auch $H$ \eqref{eq:P1} (bzw. \eqref{eq:P2}).
 
     Wir nehmen dementsprechend $\forall u \in V : \mathbf h(u) \geq 0$ an. Weiters, da eine solche Knotenmultiplikation iterativ durch Knotenmultiplikationen eines einzelnen Knotens aufgebaut werden kann, nehmen wir oBdA an, dass $H = G \circ u$ für einen Knoten $u$.
 
@@ -336,7 +336,7 @@ Wir sagen $H$ entsteht durch Knotenmultiplikation aus $G$. Man beachte, das ein 
         
         und aufgrund der Induktionsvoraussetzung ist damit \ref{eq:3.1.1} bewiesen.
         
-        \item Nehmen wir an, dass $G$ (\ref{eq:P2}) erfüllt. Zu zeigen ist $\chi(\overline{G \circ u}) = \omega(\overline{G \circ u})$. Sei $c : V \to C$ eine Färbung von $\overline G$ mit $\chi(\overline G) = \omega(\overline G)$ Farben. 
+        \item Nehmen wir an, dass $G$ \eqref{eq:P2} erfüllt. Zu zeigen ist $\chi(\overline{G \circ u}) = \omega(\overline{G \circ u})$. Sei $c : V \to C$ eine Färbung von $\overline G$ mit $\chi(\overline G) = \omega(\overline G)$ Farben. 
         
         \begin{itemize}
             \item Fall 1: $u$ ist in einer maximalen Clique $K$ von $\overline G$ enthalten. In diesem Fall ist $K \cup \{u'\}$ eine maximale Clique in $\overline{G \circ u}$ und
@@ -376,7 +376,7 @@ Wir sagen $H$ entsteht durch Knotenmultiplikation aus $G$. Man beachte, das ein 
 Analog würden wir gern den obigen Satz auch für \eqref{eq:P3} zeigen. Dazu ist aber eine zusätzliche Vorraussetzung erforderlich:
 
 \begin{satz}\label{thm:lemma3.2}
-    Sei $G = (V, E)$ ein Graph und $H = G \circ \mathbf h$ entstanden aus Knotenmultiplikation von $G$. Außerdem erfülle jeder induzierte Teilgraph von $G$ die Eigenschaft (\ref{eq:P2}). Dann gilt:
+    Sei $G = (V, E)$ ein Graph und $H = G \circ \mathbf h$ entstanden aus Knotenmultiplikation von $G$. Außerdem erfülle jeder induzierte Teilgraph von $G$ die Eigenschaft \eqref{eq:P2}. Dann gilt:
     
     \begin{equation*}
         \text{$G$ erfüllt \eqref{eq:P3} $\Rightarrow$ $H$ erfüllt \eqref{eq:P3}}
@@ -385,7 +385,7 @@ Analog würden wir gern den obigen Satz auch für \eqref{eq:P3} zeigen. Dazu ist
 \begin{proof}
     Analog zum vorherigen Beweis nehmen wir o.B.d.A. an, dass $\mathbf h(u) > 0$ für alle Knoten $u$. Für einen Widerspruchbeweis sei $G$ ein gegebener Graph, der \eqref{eq:P3} erfüllt und $H$ ein minimales Gegenbeispiel, also ein Graph, der aus Knotenmultiplikation von $G$ ensteht und \eqref{eq:P3} nicht erfüllt, aber alle induzierten Teilgraphen von $H$ erfüllen \eqref{eq:P3}. Für $X$ als die Knotenmenge von $H$ gilt also
     \begin{equation}\label{eq:H_gegenbeispiel}
-        \omega(H)\omega(\overline H) < |X|
+        \omega(H)\cdot\omega(\overline H) < |X|
     \end{equation}
 
     Da $G \neq H$ muss es mindestens einen Knoten $u$ geben, für den $h := \mathbf h(u) \geq 2$. Sei $U = \{u_1, \hdots, u_h\}$ die Menge der Knoten in $H$ die mit $u$ assoziert sind.
@@ -403,7 +403,7 @@ Analog würden wir gern den obigen Satz auch für \eqref{eq:P3} zeigen. Dazu ist
         q &:= \omega\left(\overline{H_{X\setminus\{u_1\}}}\right) = \omega(\overline H)
     \end{align*}
     
-    Der Graph $G - u$ erfüllt nach Voraussetzung (\ref{eq:P2}) und dementsprechend erfüllt nach Satz \ref{thm:lemma3.1} der Graph $H_{X\setminus U}$ ebenfalls (\ref{eq:P2}). $\overline{H_{X\setminus U}}$ kann also mit $q$ Farben gefärbt werden und wir nennen die Mengen von jeweils gleichgefärbten Knoten $K_1$ bis $K_q$. Diese Mengen sind Cliquen und wir nehmen zusätzlich an, dass $|K_1| \geq |K_2| \geq \hdots \geq |K_q|$. Es folgt:
+    Der Graph $G - u$ erfüllt nach Voraussetzung \eqref{eq:P2} und dementsprechend erfüllt nach Satz \ref{thm:lemma3.1} der Graph $H_{X\setminus U}$ ebenfalls \eqref{eq:P2}. $\overline{H_{X\setminus U}}$ kann also mit $q$ Farben gefärbt werden und wir nennen die Mengen von jeweils gleichgefärbten Knoten $K_1$ bis $K_q$. Diese Mengen sind Cliquen und wir nehmen zusätzlich an, dass $|K_1| \geq |K_2| \geq \hdots \geq |K_q|$. Es folgt:
     \begin{equation*}
         \sum\limits_{i = 1}^{q} |K_i| = |X \setminus U| = |X| - h = pq - (h-1)
     \end{equation*}
@@ -437,11 +437,48 @@ Analog würden wir gern den obigen Satz auch für \eqref{eq:P3} zeigen. Dazu ist
 Nun sind wir bereit, den Beweis von Satz \ref{thm:wpgt} durchzuführen.
 
 \begin{proof}
-    (\ref{eq:P1}) $\Rightarrow$ \eqref{eq:P3}: Sei $A \subset V$ beliebig. Angenommen wir färben $G_A$ mit $\omega(G_A)$ Farben. Jede Farbe kann von höchstens $\omega(\overline{G_A})$ vielen Knoten angenommen werden, da gleichgefärbte Knoten eine Clique im Komplement $\overline{G_A}$ bilden. Über alle Farben aufsummiert ergibt sich $\omega(G_A) \cdot \omega(\overline{G_A}) \geq |A|$.
+    \eqref{eq:P1} $\Rightarrow$ \eqref{eq:P3}: Sei $A \subset V$ beliebig. Angenommen wir färben $G_A$ mit $\omega(G_A)$ Farben. Jede Farbe kann von höchstens $\omega(\overline{G_A})$ vielen Knoten angenommen werden, da gleichgefärbte Knoten eine Clique im Komplement $\overline{G_A}$ bilden. Über alle Farben aufsummiert ergibt sich $\omega(G_A) \cdot \omega(\overline{G_A}) \geq |A|$.
 
-    \eqref{eq:P3} $\Rightarrow$ (\ref{eq:P1}): \todo{Finish Proof}
+    \eqref{eq:P3} $\Rightarrow$ \eqref{eq:P1}: Sei $G$ ein Graph, der \eqref{eq:P3} erfüllt und sei per Induktion über Knotenanzahl \eqref{eq:P1}, \eqref{eq:P2} und \eqref{eq:P3} bereits für alle echten Teilgraphen von $G$ erfüllt. Es ist also nur noch zu zeigen, dass $\chi(G) = \omega(G)$.
 
-    (\ref{eq:P2}) $\Leftrightarrow$ \eqref{eq:P3}: Man beachte das \eqref{eq:P3} bezüglich Komplementbildung symmetrisch ist und (\ref{eq:P1}) und (\ref{eq:P2}) diesbezüglich Spiegelbilder sind. Dementsprechend liefert obige Argumentation auf $\overline G$ angewendet den Beweis.
+    Wenn wir eine stabile Menge $S$ hätten, sodass $\omega(G_{V \setminus S}) < \omega(G)$, dann könnten wir $S$ in einer Farbe färben, die anderen Knoten in $\chi(G_{V \setminus S}) = \omega(G_{V \setminus S}) = \omega(G) - 1$ vielen Farben färben und wir hätten $\chi(G) = \omega(G)$ gezeigt. Wir wollen nun per Widerspruch zeigen, das eine solche stabile Menge $S$ existieren muss.
+
+    Nehmen wir also an, für jede stabile Menge $S$ gibt es eine $\omega(G)$ große Clique $K(S)$ in $G_{V \setminus S}$ und sei $\mathcal S$ die Menge aller stabilen Mengen. Man beachte, dass $S \cap K(S) = \emptyset$. Für jeden Knoten $u \in V$ sei $\mathbf h(u)$ die Anzahl der Cliquen $K(S)$, in denen $u$ enthalten ist. Wir betrachten den Graphen $H = (X, F) := G \circ \mathbf h$. Wegen Lemma \ref{thm:lemma3.2} gilt einerseits:
+    \begin{equation*}
+        \omega(H) \cdot \chi(\overline{H}) \geq |X|
+    \end{equation*}
+    
+    Andererseits gilt:
+    \begin{align*}
+        |X| &= \sum\limits_{u \in V} \mathbf h(u) \\
+        &= \sum\limits_{S \in \mathcal S} |K(S)| \\
+        &= \omega(G) \cdot |\mathcal S| &\text{weil $|K(S)| = \omega(G)$}
+    \end{align*}
+    
+    Für die erste Gleichheit betrachten wir die Inzidenzmatrix zwischen den Knoten $u \in V$ und den Kliquen $K(S)$ für $S \in \mathcal S$. Beide Seiten sind die gesamte Summe der Matrix und eine Seite zählt zeilenweise und eine spaltenweise.
+
+    Weil höchstens eine Kopie von jedem Knoten $u \in V$ in einer Clique von $H$ vorkommen kann gilt
+    \begin{equation*}
+        \omega(H) \leq \omega(G)
+    \end{equation*}
+
+    Eine maximale Clique von $\overline{H}$, also eine maximale stabile Menge von $H$ muss entweder alle Kopien von einem Knoten $u \in V$ oder keine enthalten, also gilt
+    \begin{align*}
+        \omega(\overline{H}) &= \max\limits_{T \in \mathcal S} \sum\limits_{u \in T} \mathbf h(u) \\
+        &= \max\limits_{T \in \mathcal S} \sum\limits_{S \in \mathcal S} |T \cap K(S)| \\
+        &\leq |\mathcal S| - 1 &|T \cap K(S)| \leq 1\text{ und }|S \cap K(S)| = 0
+    \end{align*}
+
+    Die erste Gleichheit folgt analog zu oben, indem man einfach nur die Spalten der Inizidenzmatrix betracht, die zu Knoten in $T$ gehören.
+
+    Beide Ungleichungen zusammen ergeben nun
+    \begin{equation*}
+        \omega(H) \cdot \omega(\overline H) \leq \omega(G)(|\mathcal S - 1) < |X|
+    \end{equation*}
+
+    Ein Widerspruch zur obigen Ungleichung. Eine stabile Menge $S$, die uns die Färbung obige ermöglicht muss also existieren.
+
+    \eqref{eq:P2} $\Leftrightarrow$ \eqref{eq:P3}: Man beachte das \eqref{eq:P3} bezüglich Komplementbildung symmetrisch ist und \eqref{eq:P1} und \eqref{eq:P2} diesbezüglich Spiegelbilder sind. Dementsprechend liefert obige Argumentation auf $\overline G$ angewendet den Beweis.
 \end{proof}
 
 \section{Ausblick}
