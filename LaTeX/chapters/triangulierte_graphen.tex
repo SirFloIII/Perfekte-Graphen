@@ -239,11 +239,26 @@ def MCS(G: Graph) -> list[Vertex]:
 
 \subsection{Korrektheitsbeweise}
 
-\todo{Algo mit mod-L3 macht PKE $\Leftrightarrow$ Trianguliert (Satz 4.3 im Buch)}
+\begin{satz}
+\label{thm:4.3}
+    Ein Graph $G = (V, E)$ ist genau dann trianguliert, wenn eine Anordnung $\sigma$ mit der Herta-Eigenschaft ein Perfekte-Knoten-Eliminationsschema ist.
+\end{satz}
+\begin{beweis}
+    \say{$\Leftarrow$} Nach Satz \ref{thm:tri_PKE} ist $G$ trianguliert, da $\sigma$ ein PKE ist. %ez
 
-bew: \say{$\Rightarrow$} mein Satz \ref{thm:tri_PKE}
+    \say{$\Rightarrow$} Beweis per Induktion über die Knotenanzahl: Wenn $|V| = 1$, dann ist die Aussage trivial. Für den Induktionsschritt reicht es also zu zeigen, dass der Knoten $a := sigma(1)$ simplektisch ist, da die übrigen Knoten laut Induktionsvorraussetzung simplektisch sind.
+    
+    Angenommen, $a$ wäre nicht simplektisch. Dann wählen wir zwei Nachbaren $b_1, c_1$ von $a$, die selbst nicht benachbart sind und so, dass $\sigma(c_1)$ größtmöglich ist. Betrachten wir folgende induktive Konstruktion: Angenommen wir hätten Knoten $a_1, \hdots, a_n$ und $b_1, \hdots b_m$ mit den folgenden Eigenschaften:
+    \begin{enumerate}
+        \item\label{item:herta1} $ab_i \in E \Leftrightarrow i = 1 \Leftrightarrow ac_i \in E$
+        \item\label{item:herta2} $b_ib_j \in E \Leftrightarrow |i-j|=1 \Leftrightarrow c_ic_j \in E$ und $b_ic_j \notin E \forall i,j \geq 1$
+        \item\label{item:herta3} $\sigma^{-1}(a) < \sigma^{-1}(b_1) < \hdots < \sigma^{-1}(b_m)$ und $\sigma^{-1}(a) < \sigma^{-1}(c_1) < \hdots < \sigma^{-1}(c_n)$ sowie o.B.d.A $\sigma^{-1}(b_m) < \sigma^{-1}(c_n)$
+        \item\label{item:herta4} $c_n$ ist der bzg. $\sigma$ größte Knoten mit $c_{n-1}c_n \in E$ und $b_{m-1}c_n \notin E$.
+    \end{enumerate}
+    (Um Fallunterscheidungen zu sparen definieren wir $c_0 := a$ und $b_0 := b_1$.) Die Situation für $n = m = 1$ haben wir anfänglich konstruiert. Die Knoten $c_{n-1}, b_m, c_n$ erfüllen die Vorraussetzungen der Herta-Bedingung. Wir wählen also als $b_{m+1}$ den bzg. $\sigma$ größten Knoten, der mit $b_m$ verbunden ist, mit $c_{n-1}$ nicht verbunden ist und $\sigma^{-1}(b_m) < \sigma^{-1}(b_\{m+1\})$. Angenommen $b_{m+1}$ wäre mit $b_{m-1}$ benachbart, dann würde die Hertabedingung auf $b_{m-1}, c_{n-1}$ und $b_{m+1}$ angewendet einen Knoten liefern, \todo{argument missing, does not compute, beep boop}. Also ist $b_{m+1}$ mit $b_{m-1}$ nicht benachbart. Außerdem ist $b_{m+1}$ wegen \ref{item:herta1}, \ref{item:herta2} und der Trianguliertheit des Graphen nicht mit $a$, $b_{i}$ für $i \leq m-2$ und $c_{j}$ für $j \leq n-2$ sowie $c_n$ verbunden, da eine solche Kante einen Zyklus ohne Sehne bedeuten würde.
 
-\say{$\Leftarrow$} Der Beweis von Satz 4.3 im Buch (verwendet L3)
+    Damit sind also alle Eigenschaften wieder erfüllt, außer vielleicht $\sigma^{-1}(b_{m+1}) < \sigma^{-1}(c_n)$. Im gegenteiligen Fall vertauschen wir einfach die Rolle von $b$ und $c$. Die induktive Konstruktion kann also unendlich fortgesetzt werden, was aber in einem endlichen Graphen klarerweise unmöglich ist. Es muss also die Annahme, das $a$ nicht simplektisch ist falsch gewesen sein und der Satz ist gezeigt.
+\end{beweis}
 
 \todo{Dessen Timecomplexity}
 
