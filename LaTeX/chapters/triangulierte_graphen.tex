@@ -164,6 +164,21 @@ Tatsächlich können wir das ganze PKE von hinten aufbauen. Man muss nur die Kno
 
 \todo{Fix this shit -> Wir geben den Knoten des PKE Label um deren Reihenfolge darzustellen. Diese verändern sich, wie im folgenden Pseudo-Pseudo-Code beschrieben bei laufendem Algorithmus. Es zeigt sich, dass Knoten deren Label aufeinander folgen stets durch Kanten verbunden sind. Gute Nacht <3}
 
+Der LexBFS-Algorithmus baut darauf auf, den Knoten Labels zuzuordnen, die laufend verfeinert werden. Die Labels sind Listen von Zahlen, welche, wie der Name schon verrät, lexikographisch geordnet sind. Das heißt, um zwei Labels zu vergleichen sucht man in den Listen nach dem ersten Unterschied und das größere Label ist jenes mit dem größeren Eintrag dort. Ist eine Liste ein Präfix der anderen, so ist die längere die größere. Zur Illustriation einige Beispiele:
+\begin{equation}
+    [5,4,3] > [5,4,1] > [5,4] > [5,2,1] > [4]
+\end{equation}
+
+Zu Beginn des LexBFS-Algorithmus wird jedem Knoten die leere Liste als Label zugeordnet. Im Laufe des Algorithmus wird die Anordnung $\sigma$\footnote{\verb|order| im Algorithmus \ref{algo:LexBFS}} von hinten aufgebaut. In jedem Schritt wird der Knoten $v$ mit dem größten Label, der noch nicht bereits in einem der vorherigen Schritte ausgewählt wurde, ausgewählt und in der letzten freien Stelle von $\sigma$ gespeichert. Ist mehreren Knoten ein Label selber Größe zugeordnet, wird unter diesen willkürlich einer ausgewählt. Die Stelle $\sigma^{-1}(v)$ wird in allen Nachbaren von $v$ an hinterster Stelle im Label hinzugefügt. Sobald alle Knoten einmal ausgewählt wurden, terminiert LexBFS und die so gebaute Ordnung wird zurückgegeben.
+
+Es gelten folgende Eigenschaften:
+\begin{itemize}
+    \item Für einen gegeben Knoten $u$ wird das Label von $u$ im Laufe des Algorithmus nur größer.
+    \item Wenn die Labels zweier Knoten einmal unterschiedlich sind, dann kann sich ihre Reihenfolge im Laufe des Algorithmus nicht mehr umkehren.
+\end{itemize}
+
+%Nun verhält es sich so, dass Ein Knoten ohne Zahl sich einsam fühlt, wir schenken entsprechend eine die ihm angemessen hoch ist. Da freut er sich und schenkt sienen Nachbarn vor lauter herzensgüte selbige Ziffer in ihre Label hinein. Diese trage sie pflichtbeflissen in ihrer Liste an der letzten aller Stellen ein und so ergibt sich, wie es nicht anders kommen konnte, eine Liste. Wer die größte Liste besitzt, wird seinerseits mit einer Ziffer beschenkt, die allerdings etwas kleiner ist als die seines Vorgängers, auf das der Neid ihn fressen solle!
+
 \begin{listing}[ht]
 \label{algo:LexBFS}
 \caption{Lexikographische Breitensuche baut für einen triangulierten Graphen ein Perfektes Knoten-Eliminationsschema}
@@ -180,9 +195,22 @@ def Lex_BFS(G: Graph) -> list[Vertex]:
 \end{minted}
 \end{listing}
 
-\todo{LexBFS $\Rightarrow$ L3}
+Um zu zeigen, das LexBFS tatsächlich ein Perfekte-Knoten-Eliminationsschema für triangulierte Graphen liefert, zeigen wir zuerst die Herta-Eigenschaft. Für den MCS-Algorithmus zeigen wir ebenfalls die Herta-Eigenschaft. Anschließend zeigen wir, dass jeder Algorithmus, der die Herta-Eigenschaft besitzt ein PKE für triangulierte Graphen liefert.
+
+\begin{definition}
+    Eine Anordnung der Knoten $\sigma$ erfüllt die \emph{Herta-Eigenschaft}, genau dann wenn: Wenn für drei Knoten $a, b, c \in V$ mit $\sigma^{-1}(a) < \sigma^{-1}(b) < \sigma^{-1}(c)$ und $ac \in E$ sowie $bc \notin E$ gilt, dann existiert ein Knoten $d \in V$ mit $\sigma^{-1}(b) < \sigma^{-1}(d)$ und $bd \in E$ sowie $ad \notin E$.
+\end{definition}
+
+\begin{lemma}
+    Die Ordnung $\sigma$, die der LexBFS-Algorithmus ausgibt erfüllt die Herta-Eigenschaft.
+\end{lemma}
+\begin{proof}
+    Betrachten wir den Zeitpunkt im Algorithmus, bei dem $b$ ausgewählt wird. $c$ wurde bereits ausgewählt und damit ist $\sigma^{-1}(c)$ im Label von $a$, nicht aber im Label von $b$ enthalten. Damit sind die Labels von $a$ und $b$ unterschiedlich und nach Vorraussetzung muss das Label von $b$ das größere sein. Sei $d$ jener Knoten, sodass $\sigma^{-1}(d)$ der erste Eintrag im Label von $b$ ist, der sich vom Label von $a$ unterscheidet. Der Knoten $d$ wurde damit also vor $b$ ausgewählt und ist mit $b$ verbunden. Wäre $d$ mit $a$ verbunden, würde $\sigma^{-1}(d)$ auch im Label von $a$ sein, ein Widerspruch zur definierenden Eigenschaft von $d$. Damit ist $d$ tatsächlich der gewünschte Knoten in der Herta-Eigenschaft.
+\end{proof}
 
 \subsection{Maximale Kardinalitätssuche}
+
+Die Maximale Kardinalitätssuche läuft ähnlich wie LexBFS ab. Es wird wieder die Ordnung $\sigma$ von hinten aufgebaut und in jedem Schritt ein Knoten ausgewählt. Hier wird jener Knoten $u$ ausgewählt, der maximal viele bereits ausgewählte Nachbaren besitzt. Bei Gleichstand wird wieder arbiträr gewählt. Die Anzahl der bereits ausgewählten Nachbaren nennen wir die Kardinalität des Knotens $u$.
 
 \begin{listing}[ht]
 \label{algo:MCS}
@@ -202,7 +230,12 @@ def MCS(G: Graph) -> list[Vertex]:
 \end{minted}
 \end{listing}
 
-\todo{MCS $\Rightarrow$ mod-L3}
+\begin{lemma}
+    Die Ordnung $\sigma$, die der MCS-Algorithmus ausgibt erfüllt die Herta-Eigenschaft.
+\end{lemma}
+\begin{beweis}
+    Betrachten wir den Zeitpunkt, an dem $b$ ausgewählt wird. $c$ wurde bereits ausgewählt und zählt damit zu der Kardinalität von $a$ aber nicht zu der von $b$. Da $b$ nach Vorraussetzung zuerst ausgewählt wird muss die Kardinalität von $b$ größergleich als die von $a$ sein, also muss es mindestens einen bereits ausgewählten Knoten $d$ geben, der zur Kardinalität von $b$ beträgt, aber nicht zu $a$. Dementsprechend ist $d$ der gewünschte Knoten in der Herta-Eigenschaft.
+\end{beweis}
 
 \subsection{Korrektheitsbeweise}
 
