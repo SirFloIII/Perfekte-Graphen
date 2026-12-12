@@ -258,9 +258,35 @@ def MCS(G: Graph) -> list[Vertex]:
     Damit sind also alle Eigenschaften wieder erfüllt, außer vielleicht $\sigma^{-1}(b_{m+1}) < \sigma^{-1}(c_n)$. Im gegenteiligen Fall vertauschen wir einfach die Rolle von $b$ und $c$. Die induktive Konstruktion kann also unendlich fortgesetzt werden, was aber in einem endlichen Graphen klarerweise unmöglich ist. Es muss also die Annahme, das $a$ nicht simplektisch ist falsch gewesen sein und der Satz ist gezeigt.
 \end{proof}
 
+\subsection{Lineare Laufzeit von LexBFS}
+
 \todo{Dessen Timecomplexity}
 
-nervig, weil dumme Datenstrukturen
+So wie Algorithmus \ref{algo:LexBFS} im Pseudocode dasteht ist die Laufzeit zwar polynomiell, aber nicht linear. Es ist aber tatsächlich möglich, LexBFS in linearer Laufzeit zu implementieren. Zu diesem Zweck nutzen wir eine Warteschlange $Q$ von Knotenmengen $S_l$, beide implementiert als doppelt verkette Liste. Die Labels werden nicht mehr explizit berechnet und gespeichert, sondern Knoten mit dem Label $l$ werden in der Menge $S_l$ zusammengefasst und die Reihenfolge der Labels wird durch $Q$ widergespiegelt. 
+
+Anfänglich besteht $Q$ nur aus einer Menge, nämlich $S_\emptyset = V$ selbst. In jedem Schritt wird ein Knoten mit größten Label ausgewählt. Mit unser Datenstruktur ist dies nun leicht, da wir einfach einen Knoten $u$ aus der letzten Menge in $Q$ auswählen und entfernen. Für alle Nachbaren von $u$ muss das Label geupdated werden. Jetzt nutzen wir die Eigenschaft der Labels, dass Knoten, die einmal verschiedene Labels haben, ihre Reinfolge in der Ordnung nicht mehr umkehren können. Für unsere Datenstruktur bedeutet dies, dass ein Nachbar $v \in S_l$ von $u$ in die neue Menge $S_{l+i}$ verschoben wird, wobei $S_{l+i}$ in $Q$ genau nach $S_l$ eingefügt wird. Damit mehrere Nachbarn aus der gleichen Menge $S_l$ gemeinsam in $S_{l+i}$ landen, speichern wir zu jeder Menge einen Bool namens FLAG, initial auf 0 gesetzt. Dieser wird auf 1 gesetzt, wenn die Menge $S_{l+i}$ erstellt wird und nachdem alle Nachbarn von $u$ abgehandelt sind wieder auf 0 zurückgesetzt. In diesem Cleanup nach jeder Iteration werden auch alle leeren Mengen aus $Q$ entfernt. Um den Cleanup möglichst effizient zu gestalten, werden die Mengen die verändert werden in der Liste FIXLIST mitgeschrieben. 
+
+Zusammengefasst als Pseudocode:
+\begin{listing}[ht]
+\label{algo:LexBFS_linear}
+\caption{Lexikographische Breitensuche baut für einen triangulierten Graphen ein Perfektes Knoten-Eliminationsschema}
+\begin{minted}{python3}
+def Lex_BFS(G: Graph) -> list[Vertex]:
+    order = []
+    Q = Queue([G.V])
+    for i in range(len(G.vertices), 0, -1):
+        w = Q[-1].pop()
+        order.append(w)
+        
+        
+    
+    return reversed(order)
+\end{minted}
+\end{listing}
+
+
+
+
 
 \todo{Triangulated Graphs are Perfect}
 
