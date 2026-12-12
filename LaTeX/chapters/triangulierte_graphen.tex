@@ -162,14 +162,12 @@ Tatsächlich können wir das ganze PKE von hinten aufbauen. Man muss nur die Kno
 
 \subsection{Lexikographische Breitensuche}
 
-\todo{Fix this shit -> Wir geben den Knoten des PKE Label um deren Reihenfolge darzustellen. Diese verändern sich, wie im folgenden Pseudo-Pseudo-Code beschrieben bei laufendem Algorithmus. Es zeigt sich, dass Knoten deren Label aufeinander folgen stets durch Kanten verbunden sind. Gute Nacht <3}
-
 Der LexBFS-Algorithmus baut darauf auf, den Knoten Labels zuzuordnen, die laufend verfeinert werden. Die Labels sind Listen von Zahlen, welche, wie der Name schon verrät, lexikographisch geordnet sind. Das heißt, um zwei Labels zu vergleichen sucht man in den Listen nach dem ersten Unterschied und das größere Label ist jenes mit dem größeren Eintrag dort. Ist eine Liste ein Präfix der anderen, so ist die längere die größere. Zur Illustriation einige Beispiele:
-\begin{equation}
+\begin{equation*}
     [5,4,3] > [5,4,1] > [5,4] > [5,2,1] > [4]
-\end{equation}
+\end{equation*}
 
-Zu Beginn des LexBFS-Algorithmus wird jedem Knoten die leere Liste als Label zugeordnet. Im Laufe des Algorithmus wird die Anordnung $\sigma$\footnote{\verb|order| im Algorithmus \ref{algo:LexBFS}} von hinten aufgebaut. In jedem Schritt wird der Knoten $v$ mit dem größten Label, der noch nicht bereits in einem der vorherigen Schritte ausgewählt wurde, ausgewählt und in der letzten freien Stelle von $\sigma$ gespeichert. Ist mehreren Knoten ein Label selber Größe zugeordnet, wird unter diesen willkürlich einer ausgewählt. Die Stelle $\sigma^{-1}(v)$ wird in allen Nachbaren von $v$ an hinterster Stelle im Label hinzugefügt. Sobald alle Knoten einmal ausgewählt wurden, terminiert LexBFS und die so gebaute Ordnung wird zurückgegeben.
+Zu Beginn des LexBFS-Algorithmus wird jedem Knoten die leere Liste als Label zugeordnet. Im Laufe des Algorithmus wird die Anordnung\footnote{$order$ im Algorithmus \ref{algo:LexBFS}} $\sigma$ von hinten aufgebaut. In jedem Schritt wird der Knoten $v$ mit dem größten Label, der noch nicht bereits in einem der vorherigen Schritte ausgewählt wurde, ausgewählt und in der letzten freien Stelle von $\sigma$ gespeichert. Ist mehreren Knoten ein Label selber Größe zugeordnet, wird unter diesen willkürlich einer ausgewählt. Die Stelle $\sigma^{-1}(v)$ wird in allen Nachbaren von $v$ an hinterster Stelle im Label hinzugefügt. Sobald alle Knoten einmal ausgewählt wurden, terminiert LexBFS und die so gebaute Ordnung wird zurückgegeben.
 
 Es gelten folgende Eigenschaften:
 \begin{itemize}
@@ -233,9 +231,9 @@ def MCS(G: Graph) -> list[Vertex]:
 \begin{lemma}
     Die Ordnung $\sigma$, die der MCS-Algorithmus ausgibt erfüllt die Herta-Eigenschaft.
 \end{lemma}
-\begin{beweis}
+\begin{proof}
     Betrachten wir den Zeitpunkt, an dem $b$ ausgewählt wird. $c$ wurde bereits ausgewählt und zählt damit zu der Kardinalität von $a$ aber nicht zu der von $b$. Da $b$ nach Vorraussetzung zuerst ausgewählt wird muss die Kardinalität von $b$ größergleich als die von $a$ sein, also muss es mindestens einen bereits ausgewählten Knoten $d$ geben, der zur Kardinalität von $b$ beträgt, aber nicht zu $a$. Dementsprechend ist $d$ der gewünschte Knoten in der Herta-Eigenschaft.
-\end{beweis}
+\end{proof}
 
 \subsection{Korrektheitsbeweise}
 
@@ -243,7 +241,7 @@ def MCS(G: Graph) -> list[Vertex]:
 \label{thm:4.3}
     Ein Graph $G = (V, E)$ ist genau dann trianguliert, wenn eine Anordnung $\sigma$ mit der Herta-Eigenschaft ein Perfekte-Knoten-Eliminationsschema ist.
 \end{satz}
-\begin{beweis}
+\begin{proof}
     \say{$\Leftarrow$} Nach Satz \ref{thm:tri_PKE} ist $G$ trianguliert, da $\sigma$ ein PKE ist. %ez
 
     \say{$\Rightarrow$} Beweis per Induktion über die Knotenanzahl: Wenn $|V| = 1$, dann ist die Aussage trivial. Für den Induktionsschritt reicht es also zu zeigen, dass der Knoten $a := sigma(1)$ simplektisch ist, da die übrigen Knoten laut Induktionsvorraussetzung simplektisch sind.
@@ -258,7 +256,7 @@ def MCS(G: Graph) -> list[Vertex]:
     (Um Fallunterscheidungen zu sparen definieren wir $c_0 := a$ und $b_0 := b_1$.) Die Situation für $n = m = 1$ haben wir anfänglich konstruiert. Die Knoten $c_{n-1}, b_m, c_n$ erfüllen die Vorraussetzungen der Herta-Bedingung. Wir wählen also als $b_{m+1}$ den bzg. $\sigma$ größten Knoten, der mit $b_m$ verbunden ist, mit $c_{n-1}$ nicht verbunden ist und $\sigma^{-1}(b_m) < \sigma^{-1}(b_\{m+1\})$. Angenommen $b_{m+1}$ wäre mit $b_{m-1}$ benachbart, dann würde die Hertabedingung auf $b_{m-1}, c_{n-1}$ und $b_{m+1}$ angewendet einen Knoten liefern, \todo{argument missing, does not compute, beep boop}. Also ist $b_{m+1}$ mit $b_{m-1}$ nicht benachbart. Außerdem ist $b_{m+1}$ wegen \ref{item:herta1}, \ref{item:herta2} und der Trianguliertheit des Graphen nicht mit $a$, $b_{i}$ für $i \leq m-2$ und $c_{j}$ für $j \leq n-2$ sowie $c_n$ verbunden, da eine solche Kante einen Zyklus ohne Sehne bedeuten würde.
 
     Damit sind also alle Eigenschaften wieder erfüllt, außer vielleicht $\sigma^{-1}(b_{m+1}) < \sigma^{-1}(c_n)$. Im gegenteiligen Fall vertauschen wir einfach die Rolle von $b$ und $c$. Die induktive Konstruktion kann also unendlich fortgesetzt werden, was aber in einem endlichen Graphen klarerweise unmöglich ist. Es muss also die Annahme, das $a$ nicht simplektisch ist falsch gewesen sein und der Satz ist gezeigt.
-\end{beweis}
+\end{proof}
 
 \todo{Dessen Timecomplexity}
 
