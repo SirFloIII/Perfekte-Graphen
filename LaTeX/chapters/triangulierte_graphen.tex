@@ -284,11 +284,21 @@ def Lex_BFS(G: Graph) -> list[Vertex]:
 \end{minted}
 \end{listing}
 
+\todo{pseudocode fertig machen}
+
+Das Innere des For-Loops über die Nachbarn wird genau für jede Kante einmal ausgeführt. Da die Länge der FIXLIST durch die Anzahl der Nachbarn in jeder Iteration beschränkt ist, wird dieser For-Loop $O(|V|)$ mal ausgeführt. Da Löschen und Einfügen in verketteten Listen $O(1)$ ist und das Setup $O(|V|)$ kostet, ergibt sich insgesamt eine Laufzeit von $O(|V| + |E|)$, also linear.
+
+MCS lässt sich analog mit einem Array von Mengen implementieren, wobei der Arrayindex die Kardinalität der in der Menge enthaltenen Knoten repräsentiert. Analog hat auch diese Implementation lineare Laufzeit.
+
+In beiden Fällen erhalten wir also eine Anordnung $\sigma$ der Knoten, von der wir testen wollen, ob sie ein Perfekte-Knoten-Eliminationsschema ist. Auch dies ist in linearer Laufzeit möglich. 
+
 
 
 
 
 \todo{Triangulated Graphs are Perfect}
+
+
 
 relativ ez, nur eine Seite im Buch
 
