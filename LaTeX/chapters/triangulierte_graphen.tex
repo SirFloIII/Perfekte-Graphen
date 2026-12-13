@@ -331,7 +331,37 @@ Zusammengefasst:
 
 \section{Perfektion}
 
-\todo{Triangulated Graphs are Perfect, relativ ez, nur eine Seite im Buch}
+\begin{theorem}
+    Sei $S$ ein Seperator eines zusammenhängenden Graphen $G = (V, E)$ und seien $G_{A_1}, G_{A_2}, \hdots, G_{A_n}$ die Zusammenhangskomponenten von $G_{V \setminus S}$. Ist $S$ eine Clique, dann gilt:
+    \begin{align*}
+        \chi(G) &= \max\limits_i \chi(G_{S \cup A_i}) \\
+        \omega(G) &= \max\limits_i \omega(S \cup G_{A_i})
+    \end{align*}
+\end{theorem}
+\begin{proof}
+    Klarerweise gilt $\chi(G) \geq \chi(G_{S \cup A_i})$ für alle $i$, also gilt $\chi(G) \geq k := \max\limits_i \chi(G_{S \cup A_i})$. Umgekehrt färbe man zuerst $G_S$ und dann erweitere man diese Färbung mit höchstens $k$ Farben unabhängig auf jede Komponente $G_{S \cup A_i}$. Da $S$ eine Clique ist, ist dies ohne Konflikte möglich. Die Vereinigung dieser Färbungen ist eine gültige Färbung für ganz $G$. Also $\chi(g) = k$.
+    Analogerweise gilt $\omega(G) \geq \omega(G_{S \cup A_i})$ für alle $i$, also $\omega(G) \geq m := \max\limits_i \omega(G_{S \cup A_i})$. Sei $K$ eine maximale Clique von $G$. Offensichtlich können nicht zwei Knoten in $K$ aus verschiedenen Komponenten $A_i$ und $A_j$ (für i \neq j) kommen, da sie verbunden sind. $K$ liegt also zur gänze in $S \cup A_i$ für ein gewisses $i$. Es folgt, dass $m \geq \omega(G_{S \cup A_i}) = |K| = \omega(G)$, insbesondere also $m = \omega(G)$.
+\end{proof}
+
+\begin{theorem}
+    Sei $S$ ein Seperator eines zusammenhängenden Graphen $G = (V, E)$ und seien $G_{A_1}, G_{A_2}, \hdots, G_{A_n}$ die Zusammenhangskomponenten von $G_{V \setminus S}$. Wenn $S$ eine Clique ist und jeder Teilgraph $G_{S \cup A_i}$ perfekt ist, dann ist auch $G$ perfekt.
+\end{theorem}
+\begin{proof}
+    Mit Induktion über Knotenanzahl reicht es zu zeigen, dass $\chi(G) = \omega(G)$ gilt. Mit dem vorherigen Satz und der Vorraussetzung, das $G_{S \cup A_i}$ für alle $i$ perfekt ist folgt
+    \begin{equation*}
+        \chi(G) = \max\limits_i \chi(G_{S \cup A_i}) = \max\limits_i \omega(S \cup G_{A_i}) = \omega(G)
+    \end{equation*}
+\end{proof}
+
+\begin{theorem}
+    Jeder triangulierte Graph ist perfekt.
+\end{theorem}
+\begin{proof}
+    Sei $G$ ein triangulierter Graph und nehmen wir per Induktion über Knotenanzahl an, dass jeder Teilgraph perfekt ist. Des weiteren nehmen wir o.B.d.A. an, das $G$ zusammenhängend ist. (Wenn nicht, betrachte man jede Komponente einzeln.) Fallunterscheidung: Ist $G$ vollständig, dann ist $G$ offensichtlich perfekt. Andernfalls wählen wir zwei nicht benachbarte Knoten $a$ und $b$ und finden dafür einen minimalen $a$-$b$-Seperator $S$, der nach Satz \ref{thm:triangulated--completeSeperator} eine Clique ist. Mit $S$ kann man nun den vorherigen Satz anwenden, da die Komponenten $G_{S \cup A_i}$ nach Induktionsvorraussetzung perfekt sind. Ergo ist $G$ perfekt.
+\end{proof}
+
+\section{Die chromatische Zahl und maximale Cliquen von triangulierten Graphen}
+
 
 
 \todo{Schneller Algo um Chromatische Zahl und maximale Cliquen zu finden}
