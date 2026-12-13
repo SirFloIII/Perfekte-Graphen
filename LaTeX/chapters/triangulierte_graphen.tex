@@ -260,8 +260,6 @@ def MCS(G: Graph) -> list[Vertex]:
 
 \subsection{Lineare Laufzeit von LexBFS}
 
-\todo{Dessen Timecomplexity}
-
 So wie Algorithmus \ref{algo:LexBFS} im Pseudocode dasteht ist die Laufzeit zwar polynomiell, aber nicht linear. Es ist aber tatsächlich möglich, LexBFS in linearer Laufzeit zu implementieren. Zu diesem Zweck nutzen wir eine Warteschlange $Q$ von Knotenmengen $S_l$, beide implementiert als doppelt verkette Liste. Die Labels werden nicht mehr explizit berechnet und gespeichert, sondern Knoten mit dem Label $l$ werden in der Menge $S_l$ zusammengefasst und die Reihenfolge der Labels wird durch $Q$ widergespiegelt. 
 
 Anfänglich besteht $Q$ nur aus einer Menge, nämlich $S_\emptyset = V$ selbst. In jedem Schritt wird ein Knoten mit größten Label ausgewählt. Mit unser Datenstruktur ist dies nun leicht, da wir einfach einen Knoten $u$ aus der letzten Menge in $Q$ auswählen und entfernen. Für alle Nachbaren von $u$ muss das Label geupdated werden. Jetzt nutzen wir die Eigenschaft der Labels, dass Knoten, die einmal verschiedene Labels haben, ihre Reinfolge in der Ordnung nicht mehr umkehren können. Für unsere Datenstruktur bedeutet dies, dass ein Nachbar $v \in S_l$ von $u$ in die neue Menge $S_{l+i}$ verschoben wird, wobei $S_{l+i}$ in $Q$ genau nach $S_l$ eingefügt wird. Damit mehrere Nachbarn aus der gleichen Menge $S_l$ gemeinsam in $S_{l+i}$ landen, speichern wir zu jeder Menge einen Bool namens FLAG, initial auf 0 gesetzt. Dieser wird auf 1 gesetzt, wenn die Menge $S_{l+i}$ erstellt wird und nachdem alle Nachbarn von $u$ abgehandelt sind wieder auf 0 zurückgesetzt. In diesem Cleanup nach jeder Iteration werden auch alle leeren Mengen aus $Q$ entfernt. Um den Cleanup möglichst effizient zu gestalten, werden die Mengen die verändert werden in der Liste FIXLIST mitgeschrieben. 
@@ -290,17 +288,51 @@ Das Innere des For-Loops über die Nachbarn wird genau für jede Kante einmal au
 
 MCS lässt sich analog mit einem Array von Mengen implementieren, wobei der Arrayindex die Kardinalität der in der Menge enthaltenen Knoten repräsentiert. Analog hat auch diese Implementation lineare Laufzeit.
 
-In beiden Fällen erhalten wir also eine Anordnung $\sigma$ der Knoten, von der wir testen wollen, ob sie ein Perfekte-Knoten-Eliminationsschema ist. Auch dies ist in linearer Laufzeit möglich. 
+In beiden Fällen erhalten wir also eine Anordnung $\sigma$ der Knoten, von der wir testen wollen, ob sie ein Perfekte-Knoten-Eliminationsschema ist. Naiv kann man einfach testen, ob jeder Knoten simplektisch ist, i.e. ob die Nachbarn eine Clique bilden, aber dabei werden viele Kanten mehrmals überprüft und der Aufwand für den naiven Ansatz ist $O(|V|^3)$. Es geht aber besser, und der Trick ist, nicht gleich die ganze Clique zu verifizieren, sondern die meisten Kanten für später aufzuheben, um sie nicht doppelt zu überprüfen.
 
+Betrachten wir einen Knoten $v = \sigma_i$ und seine (in $\sigma$ späteren) Nachbarn $X := Adj(v) \cap \sigma_{>i}$. Damit $\sigma$ ein PKE ist, muss $X$ eine Clique sein. Sei $u$ jener Knoten in $X$, der am frühesten in $\sigma$ steht. Wir können nun die potentiellen Kanten in $X$ in zwei Kategorien unterteilen: jene zwischen $u$ und anderen Knoten (rot in Abbildung \todo{abbildung machen} und jene zwischen Knoten, die nicht $u$ sind (blau). Unter der Annahme, das alle roten Kanten exisitieren, ist $X \setminus \{u\}$ eine Teilmenge der (in $\sigma$ späteren) Nachbarn von $u$. Induktiv gesehen werden also die blauen Kanten später (in dem Schritt wo $u$ die Rolle von $v$ hat) überprüft und es reicht, die roten Kanten zu überprüfen. Zu diesem Zweck definieren wir für jeden Knoten $w$ die Menge $A(w) \subset V$ von Knoten, die mit $w$ verbunden sein müssen. Anfänglich ist $A(w)$ leer und in jedem Schritt erweitern wir $A(u)$ um $X \setminus \{u\}$. Anschließend überprüfen wir für $v$, ob tatsächlich alle Knoten in $A(v)$ Nachbarn von $v$ sind. Eine fehlende Kante wird also dann erkannt, wenn der frühere der beiden verbundenen Knoten an der Reihe ist.
 
+\begin{listing}[ht]
+\label{algo:test_pks}
+\caption{\todo{Caption}}
+\begin{minted}{python3}
+def Test_PKS(G: Graph, order: list[Vertex]) -> bool:
+    order_inverse = {v : i for i, v in enumerate(order)}
+    A = {v : set() for v in in G.V}
+    for v in order:
+        X = {w for w in G.adj(v) if order_inverse[v] < order_inverse[w]}
+        // X muss eine Clique sein, damit order ein PKS ist
+        if len(X) > 1:
+            u = min(X, key = order_inverse.get)
+            // u ist der früheste Nachbar von v im PKS
+            A[u] = A[u].union(X.discard(u))
+        if len(A[v].difference(G.adj(v))) > 0:
+            return False
+    return True
+\end{minted}
+\end{listing}
 
+Die Laufzeit von Algoritmus \ref{algo:test_pks} setzt sich zusammen aus drei Teilen:
+\begin{itemize}
+    \item Das Setup in Zeile 1 und 2 proportional zu $|V|$
+    \item Im $|V|$ langen Loop die Zeilen 4 bis 9 proportional zu $|Adj(v)|$, in Summe also $O(|E|)$.
+    \item In den Zeilen 10 und 11 ist die Mengendifferenz proportional zu $|A(v)|$.\todo{cite: https://docs.python.org/3/builtins/time-complexity.html} Jede Menge $X \subset Adj(v)$ landet in nur einem $A(u)$, also gilt in Summe $\sum\limits_v |A(v)| \leq \sum\limits_v |Adj(v)| = 2|E|$.
+\end{itemize}
+Zusammen ist also die Laufzeit von Algoritmus \ref{algo:test_pks} linear.
 
+Zusammengefasst:
 
-\todo{Triangulated Graphs are Perfect}
+\begin{theorem}
+    Für einen Graphen $G = (V, E)$ kann in $O(|V|+|E|)$ getestet werden, ob $G$ trianguliert ist.
+\end{theorem}
+\begin{proof}
+    Frei nach Wahl kann mit LexBFS oder MCS eine Anordnung $\sigma$ von $V$ in linearer Zeit gefunden werden und dann mit TEST_PKS in linearer Zeit gestestet werden, ob $\sigma$ ein PKS ist. Nach Satz ref{thm:4.3} ist dies genau der Fall, wenn $G$ trianguliert ist.
+\end{proof}
 
+\section{Perfektion}
 
+\todo{Triangulated Graphs are Perfect, relativ ez, nur eine Seite im Buch}
 
-relativ ez, nur eine Seite im Buch
 
 \todo{Schneller Algo um Chromatische Zahl und maximale Cliquen zu finden}
 
